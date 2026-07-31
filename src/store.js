@@ -36,6 +36,7 @@ export const useStore = create((set, get) => ({
   role: 'landing', // 'landing' | 'contractor' | 'reviewer'
   contractorId: 'c1',
   reviewerRole: 'fmco',
+  reviewerTab: 'queue', // 'queue' | 'dashboard'
   contractors: CONTRACTORS,
   permits: clone(SEED_PERMITS),
   toasts: [],
@@ -52,6 +53,8 @@ export const useStore = create((set, get) => ({
   setContractor: (id) => set({ contractorId: id }),
 
   setReviewerRole: (key) => set({ reviewerRole: key }),
+
+  setReviewerTab: (tab) => set({ reviewerTab: tab }),
 
   toast: (message, tone = 'success', detail) => {
     const id = uid('t')

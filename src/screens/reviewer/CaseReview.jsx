@@ -219,7 +219,7 @@ export default function CaseReview({ id }) {
         footer={
           <>
             <Button variant="ghost" onClick={() => setModal(null)}>Cancel</Button>
-            <Button variant="success" icon={Send} onClick={confirmApprove}>
+            <Button variant="success" icon={Send} onClick={isFinal ? () => confirmFinal(true) : confirmApprove}>
               {isFinal ? 'Approve & release' : 'Approve & forward'}
             </Button>
           </>

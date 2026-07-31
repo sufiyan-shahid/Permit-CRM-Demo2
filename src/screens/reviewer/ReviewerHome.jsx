@@ -7,8 +7,9 @@ import { Badge, Button, Card, EmptyState, Input, Segmented } from '../../compone
 import { Dashboard } from './Dashboard'
 
 export default function ReviewerHome() {
-  const { reviewerRole, setReviewerRole, navigate } = useStore()
-  const [tab, setTab] = useState('queue')
+  const { reviewerRole, setReviewerRole, reviewerTab, setReviewerTab, navigate } = useStore()
+  const tab = reviewerTab
+  const setTab = setReviewerTab
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 lg:px-8">

@@ -449,7 +449,13 @@ export default function Wizard({ permitId }) {
                   <Select
                     value={working.parentPermitId}
                     invalid={touched.reconcile && !working.parentPermitId}
-                    onChange={(e) => set({ parentPermitId: e.target.value })}
+                    onChange={(e) => {
+                      const next = e.target.value
+                      set((w) => ({
+                        parentPermitId: next,
+                        materials: next !== w.parentPermitId ? w.materials.filter((m) => !m.parentMaterialId) : w.materials,
+                      }))
+                    }}
                   >
                     <option value="">Select an approved parent permit…</option>
                     {myApprovedIncoming.map((p) => (

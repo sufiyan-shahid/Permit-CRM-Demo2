@@ -50,13 +50,13 @@ const NAV = {
     { key: 'new', label: 'New Permit', icon: FilePlus2, path: '/contractor/new' },
   ],
   reviewer: [
-    { key: 'queue', label: 'Review Queue', icon: ClipboardList, path: '/reviewer' },
-    { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, path: '/reviewer', dash: true },
+    { key: 'queue', label: 'Review Queue', icon: ClipboardList, path: '/reviewer', tab: 'queue' },
+    { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, path: '/reviewer', tab: 'dashboard' },
   ],
 }
 
 export default function Layout({ children }) {
-  const { role, contractorId, reviewerRole, navigate, contractors } = useStore()
+  const { role, contractorId, reviewerRole, navigate, contractors, setReviewerTab } = useStore()
   const ctr = contractorById(contractorId) || contractors[0]
   const rl = REVIEWER_ROLES.find((r) => r.key === reviewerRole)
   const items = role === 'contractor' ? NAV.contractor : NAV.reviewer
@@ -81,7 +81,10 @@ export default function Layout({ children }) {
           {items.map((item) => (
             <button
               key={item.key}
-              onClick={() => navigate(item.path)}
+              onClick={() => {
+                if (role === 'reviewer' && item.tab) setReviewerTab(item.tab)
+                navigate(item.path)
+              }}
               className={cx(
                 'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors',
                 item.key === 'queue'
